@@ -1,613 +1,323 @@
 import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
+
+const projects = [
+  {
+    number: "01",
+    category: "BIG DATA",
+    title: "Mise en place d’un cluster Spark",
+    description:
+      "Installation et configuration d’un environnement distribué avec Docker Compose : un Spark Master, deux Workers et JupyterLab pour l’exécution de traitements distribués.",
+    technologies: ["Apache Spark", "Docker", "Python", "JupyterLab"],
+  },
+  {
+    number: "02",
+    category: "MACHINE LEARNING",
+    title: "Segmentation des investisseurs par le risque",
+    description:
+      "Préparation et analyse des données, puis comparaison de trois méthodes de clustering : K-Means, Ward et DBSCAN.",
+    technologies: [
+      "Python",
+      "Pandas",
+      "Scikit-learn",
+      "K-Means",
+      "Ward",
+      "DBSCAN",
+    ],
+  },
+  {
+    number: "03",
+    category: "DATA ANALYSIS",
+    title: "Analyse du trafic réseau ISOT",
+    description:
+      "Intégration et nettoyage des données réseau, analyse exploratoire et création d’un tableau de bord interactif pour visualiser le trafic.",
+    technologies: ["Python", "Pandas", "Data Visualization", "Streamlit"],
+  },
+  {
+    number: "04",
+    category: "MACHINE LEARNING",
+    title: "Classification du cancer du sein",
+    description:
+      "Développement d’un modèle de classification à partir du dataset WDBC pour distinguer les observations bénignes et malignes, avec un dashboard interactif.",
+    technologies: ["Python", "Scikit-learn", "Machine Learning", "Streamlit"],
+  },
+];
+
+const skills = [
+  {
+    title: "Data Science & Machine Learning",
+    items: ["Python", "Pandas", "NumPy", "Scikit-learn", "Analyse de données"],
+  },
+  {
+    title: "Big Data",
+    items: ["Apache Spark", "PySpark", "MapReduce", "Data Lake"],
+  },
+  {
+    title: "Développement Web",
+    items: ["React", "Node.js", "Express.js", "Java", "PHP", "HTML", "CSS"],
+  },
+  {
+    title: "Bases de données & Outils",
+    items: ["SQL", "MySQL", "NoSQL", "Docker", "Git", "GitHub", "Power BI"],
+  },
+];
 
 function App() {
   return (
-    <div className="bg-dark text-light min-vh-100">
-      {/* Navigation Bar */}
-      <nav className="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary sticky-top">
+    <div className="portfolio">
+      <nav className="navbar navbar-expand-lg navbar-light fixed-top">
         <div className="container">
-          <a className="navbar-brand fw-bold" href="#">
-            AMEL MAAROUFI
+          <a className="navbar-brand" href="#home">
+            AM<span>.</span>
           </a>
+
           <button
             className="navbar-toggler"
             type="button"
             data-bs-toggle="collapse"
-            data-bs-target="#navbarNav"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Ouvrir le menu"
           >
             <span className="navbar-toggler-icon"></span>
           </button>
-          <div className="collapse navbar-collapse" id="navbarNav">
-            <ul className="navbar-nav ms-auto">
-              <li className="nav-item">
-                <a className="nav-link" href="#about">
-                  À Propos
-                </a>
-              </li>
-              <li className="nav-item">
-                <a className="nav-link" href="#skills">
-                  Compétences
-                </a>
-              </li>
-              <li className="nav-item">
-                <a className="nav-link" href="#experience">
-                  Expérience
-                </a>
-              </li>
-              <li className="nav-item">
-                <a className="nav-link" href="#projects">
-                  Projets
-                </a>
-              </li>
-              <li className="nav-item">
-                <a className="nav-link" href="#contact">
-                  Contact
-                </a>
-              </li>
-            </ul>
+
+          <div className="collapse navbar-collapse" id="mainNavbar">
+            <div className="navbar-nav ms-auto">
+              <a className="nav-link" href="#about">À propos</a>
+              <a className="nav-link" href="#skills">Compétences</a>
+              <a className="nav-link" href="#experience">Expériences</a>
+              <a className="nav-link" href="#projects">Projets</a>
+              <a className="nav-link contact-link" href="#contact">Contact</a>
+            </div>
           </div>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="py-5 bg-gradient-dark">
-        <div className="container py-5">
-          <div className="row align-items-center">
-            <div className="col-md-6 mb-4 mb-md-0">
-              <div className="position-relative">
-                <div
-                  className="position-absolute top-0 start-0 bg-primary rounded-circle"
-                  style={{ width: "200px", height: "200px", zIndex: 0 }}
-                ></div>
-                <img
-                  src="/amal.jpg"
-                  alt="Amel Maaroufi"
-                  className="position-relative rounded-circle shadow mb-3"
-                  width="190"
-                  height="190"
-                  style={{
-                    objectFit: "cover",
-                    border: "4px solid #0d6efd",
-                    zIndex: 1,
-                  }}
-                />
+      <main>
+        <section id="home" className="hero-section">
+          <div className="container">
+            <div className="row align-items-center">
+              <div className="col-lg-7 hero-content">
+                <p className="eyebrow">PORTFOLIO • DATA & TECHNOLOGY</p>
+                <h1>
+                  Bonjour, je suis
+                  <br />
+                  <span>Amel Maaroufi.</span>
+                </h1>
+                <h2>
+                  Étudiante en Master
+                  <br />
+                  Fouille, Analyse et Visualisation des Données
+                </h2>
+                <p className="hero-description">
+                  Passionnée par la Data Science, le Machine Learning,
+                  le Big Data et le développement informatique. J'aime
+                  transformer les données en solutions utiles et concrètes.
+                </p>
+
+                <div className="hero-actions">
+                  <a href="#projects" className="btn btn-main">
+                    Découvrir mes projets
+                  </a>
+                  <a href="#contact" className="btn btn-outline-main">
+                    Me contacter
+                  </a>
+                </div>
+
+                <div className="hero-social">
+                  <a
+                    href="https://github.com/Maaroufiamel07"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    GitHub ↗
+                  </a>
+                  <span>•</span>
+                  <a href="mailto:maaroufiamel7@gmail.com">Email ↗</a>
+                </div>
               </div>
-              <h1 className="display-4 fw-bold mt-4">Maaroufi Amel</h1>
-              <p className="lead text-light">
-                Développeuse Full Stack MERN | Spécialiste en Business
-                Information System
+
+              <div className="col-lg-5 text-center hero-image-column">
+                <div className="hero-image-frame">
+                  <img src="/amal.jpeg" alt="Amel Maaroufi" />
+                </div>
+                <div className="image-caption">
+                  <span className="caption-dot"></span>
+                  Data Science & Development
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section-padding">
+          <div className="container">
+            <div className="section-heading">
+              <p className="eyebrow">QUI SUIS-JE ?</p>
+              <h2>À propos de moi</h2>
+            </div>
+
+            <div className="about-card">
+              <p>
+                Je suis titulaire d'une licence en Business Computing,
+                spécialité Business Information System, et actuellement
+                étudiante en Master Fouille, Analyse et Visualisation des
+                Données. Mon parcours combine le développement informatique,
+                l'analyse des données et les technologies de l'intelligence
+                artificielle.
               </p>
-              <div className="d-flex mt-4">
-                <a href="#contact" className="btn btn-primary me-3 px-4 py-2">
-                  Me Contacter
+              <p>
+                À travers mes projets académiques et mes expériences
+                professionnelles, j'ai travaillé sur des applications web,
+                des modèles de Machine Learning, la visualisation des données
+                et les environnements Big Data. Je suis motivée par
+                l'apprentissage continu et la résolution de problèmes.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="section-padding skills-section">
+          <div className="container">
+            <div className="section-heading">
+              <p className="eyebrow">MON SAVOIR-FAIRE</p>
+              <h2>Compétences techniques</h2>
+              <p className="section-subtitle">
+                Des compétences variées en analyse, développement et
+                technologies des données.
+              </p>
+            </div>
+
+            <div className="row g-4">
+              {skills.map((group) => (
+                <div className="col-md-6" key={group.title}>
+                  <div className="skill-card">
+                    <h3>{group.title}</h3>
+                    <div className="skill-tags">
+                      {group.items.map((item) => (
+                        <span key={item}>{item}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" className="section-padding">
+          <div className="container">
+            <div className="section-heading">
+              <p className="eyebrow">MON PARCOURS</p>
+              <h2>Expériences professionnelles</h2>
+            </div>
+
+            <div className="experience-list">
+              <article className="experience-card">
+                <div className="experience-date">Janvier 2025 — Mai 2025</div>
+                <div>
+                  <h3>Stage en développement Full Stack</h3>
+                  <h4>MajestEYE</h4>
+                  <p>
+                    Évolution d'une application de gestion des espaces de
+                    stagiaires, ajout de fonctionnalités de réservation,
+                    suivi des tâches et amélioration de l'expérience utilisateur.
+                  </p>
+                </div>
+              </article>
+
+              <article className="experience-card">
+                <div className="experience-date">Juillet 2024 — Septembre 2024</div>
+                <div>
+                  <h3>Stage en développement web</h3>
+                  <h4>MajestEYE</h4>
+                  <p>
+                    Développement d'une application web de gestion des espaces
+                    de stagiaires, participation à la création de l'interface
+                    utilisateur et à la conception de la base de données.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="section-padding projects-section">
+          <div className="container">
+            <div className="section-heading">
+              <p className="eyebrow">MES RÉALISATIONS</p>
+              <h2>Projets sélectionnés</h2>
+              <p className="section-subtitle">
+                Des projets qui illustrent mon parcours en Data Science,
+                Machine Learning et Big Data.
+              </p>
+            </div>
+
+            <div className="row g-4">
+              {projects.map((project) => (
+                <div className="col-lg-6" key={project.number}>
+                  <article className="project-card">
+                    <div className="project-top">
+                      <span className="project-number">{project.number}</span>
+                      <span className="project-category">{project.category}</span>
+                    </div>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    <div className="project-tags">
+                      {project.technologies.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                  </article>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="section-padding contact-section">
+          <div className="container">
+            <div className="contact-card">
+              <p className="eyebrow">TRAVAILLONS ENSEMBLE</p>
+              <h2>Un projet ou une opportunité ?</h2>
+              <p>
+                Je suis ouverte aux opportunités de stage et aux échanges
+                professionnels dans les domaines de la Data Science et du
+                développement informatique.
+              </p>
+              <a
+                href="mailto:maaroufiamel7@gmail.com"
+                className="btn btn-main"
+              >
+                Envoyer un email ↗
+              </a>
+
+              <div className="contact-links">
+                <a href="mailto:maaroufiamel7@gmail.com">
+                  maaroufiamel7@gmail.com
                 </a>
                 <a
                   href="https://github.com/Maaroufiamel07"
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-outline-light px-4 py-2"
                 >
-                  Voir GitHub
+                  GitHub ↗
                 </a>
               </div>
             </div>
-            <div className="col-md-6 text-center">
-              <div className="bg-dark p-4 rounded-3 shadow-lg">
-                <h3 className="text-primary mb-4">
-                  Expert en Technologies Modernes
-                </h3>
-                <div className="d-flex justify-content-center flex-wrap">
-                  <div className="tech-icon m-2">
-                    <i className="fab fa-react fa-3x text-info"></i>
-                    <span>React</span>
-                  </div>
-                  <div className="tech-icon m-2">
-                    <i className="fab fa-node-js fa-3x text-success"></i>
-                    <span>Node.js</span>
-                  </div>
-                  <div className="tech-icon m-2">
-                    <i className="fas fa-database fa-3x text-warning"></i>
-                    <span>MongoDB</span>
-                  </div>
-                  <div className="tech-icon m-2">
-                    <i className="fab fa-docker fa-3x text-info"></i>
-                    <span>Docker</span>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* About Section */}
-      <section id="about" className="py-5 bg-darker">
-        <div className="container py-4">
-          <div className="row">
-            <div className="col-lg-8 mx-auto text-center">
-              <h2 className="h2 text-primary mb-4">
-                🎯 Objectif Professionnel
-              </h2>
-              <p className="lead">
-                Diplômée en licence Business Computing (spécialité Business
-                Information System) à la Faculté des Sciences Juridiques,
-                Économiques et de Gestion de Jendouba.
-              </p>
-              <p className="mt-3">
-                Passionnée par le développement de solutions logicielles
-                innovantes et performantes. Je mets mes compétences en
-                développement full stack au service de projets ambitieux qui
-                nécessitent une expertise technique solide et une vision
-                stratégique.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section id="skills" className="py-5 bg-gradient-dark">
-        <div className="container py-4">
-          <h2 className="h2 text-center text-primary mb-5">
-            🧠 Compétences Techniques
-          </h2>
-
-          <div className="row">
-            <div className="col-md-6">
-              <h3 className="h4 text-light mb-4">Frontend & UI/UX</h3>
-              <div className="skill-bar mb-4">
-                <div className="d-flex justify-content-between">
-                  <span>React.js</span>
-                  <span>90%</span>
-                </div>
-                <div className="progress bg-dark" style={{ height: "8px" }}>
-                  <div
-                    className="progress-bar bg-info"
-                    style={{ width: "90%" }}
-                  ></div>
-                </div>
-              </div>
-              <div className="skill-bar mb-4">
-                <div className="d-flex justify-content-between">
-                  <span>HTML5/CSS3</span>
-                  <span>95%</span>
-                </div>
-                <div className="progress bg-dark" style={{ height: "8px" }}>
-                  <div
-                    className="progress-bar bg-info"
-                    style={{ width: "95%" }}
-                  ></div>
-                </div>
-              </div>
-              <div className="skill-bar mb-4">
-                <div className="d-flex justify-content-between">
-                  <span>Bootstrap</span>
-                  <span>90%</span>
-                </div>
-                <div className="progress bg-dark" style={{ height: "8px" }}>
-                  <div
-                    className="progress-bar bg-info"
-                    style={{ width: "90%" }}
-                  ></div>
-                </div>
-              </div>
-              <div className="skill-bar mb-4">
-                <div className="d-flex justify-content-between">
-                  <span>JavaScript/TypeScript</span>
-                  <span>85%</span>
-                </div>
-                <div className="progress bg-dark" style={{ height: "8px" }}>
-                  <div
-                    className="progress-bar bg-info"
-                    style={{ width: "85%" }}
-                  ></div>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-md-6">
-              <h3 className="h4 text-light mb-4">Backend & DevOps</h3>
-              <div className="skill-bar mb-4">
-                <div className="d-flex justify-content-between">
-                  <span>Node.js/Express</span>
-                  <span>85%</span>
-                </div>
-                <div className="progress bg-dark" style={{ height: "8px" }}>
-                  <div
-                    className="progress-bar bg-success"
-                    style={{ width: "85%" }}
-                  ></div>
-                </div>
-              </div>
-              <div className="skill-bar mb-4">
-                <div className="d-flex justify-content-between">
-                  <span>MongoDB/NoSQL</span>
-                  <span>80%</span>
-                </div>
-                <div className="progress bg-dark" style={{ height: "8px" }}>
-                  <div
-                    className="progress-bar bg-success"
-                    style={{ width: "80%" }}
-                  ></div>
-                </div>
-              </div>
-              <div className="skill-bar mb-4">
-                <div className="d-flex justify-content-between">
-                  <span>Docker</span>
-                  <span>75%</span>
-                </div>
-                <div className="progress bg-dark" style={{ height: "8px" }}>
-                  <div
-                    className="progress-bar bg-success"
-                    style={{ width: "75%" }}
-                  ></div>
-                </div>
-              </div>
-              <div className="skill-bar mb-4">
-                <div className="d-flex justify-content-between">
-                  <span>API Design (REST/GraphQL)</span>
-                  <span>85%</span>
-                </div>
-                <div className="progress bg-dark" style={{ height: "8px" }}>
-                  <div
-                    className="progress-bar bg-success"
-                    style={{ width: "85%" }}
-                  ></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-5">
-            <h3 className="h4 text-center text-light mb-4">
-              Autres Compétences
-            </h3>
-            <div className="d-flex flex-wrap justify-content-center">
-              {[
-                "Java",
-                "C#",
-                "PHP",
-                "SQL/MySQL",
-                "Problem Solving",
-                "Power BI",
-                "JEE",
-                "Git",
-                "CI/CD",
-                "Microservices",
-                "AWS Basics",
-              ].map((skill, index) => (
-                <div key={index} className="m-2">
-                  <span className="badge bg-secondary fs-6 py-2 px-3 rounded-pill">
-                    {skill}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Experience Section */}
-      <section id="experience" className="py-5 bg-darker">
-        <div className="container py-4">
-          <h2 className="h2 text-center text-primary mb-5">
-            💼 Expérience Professionnelle
-          </h2>
-
-          <div className="timeline">
-            <div className="timeline-item">
-              <div className="timeline-content bg-dark p-4 rounded-3 shadow-sm">
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h3 className="h4 mb-0">MajestEYE</h3>
-                  <span className="badge bg-primary">Jan 2025 - Mai 2025</span>
-                </div>
-                <h4 className="h5 text-info">Développeuse Full Stack</h4>
-                <ul className="mt-3">
-                  <li>
-                    Conception et développement d'une application de gestion des
-                    espaces de stagiaire
-                  </li>
-                  <li>
-                    Intégration avec Power BI pour des rapports analytiques en
-                    temps réel
-                  </li>
-                  <li>
-                    Mise en place d'une architecture microservices avec Node.js
-                    et React
-                  </li>
-                  <li>
-                    Optimisation des performances de la base de données MongoDB
-                  </li>
-                </ul>
-                <div className="mt-3">
-                  <span className="badge bg-secondary me-1">React</span>
-                  <span className="badge bg-secondary me-1">Node.js</span>
-                  <span className="badge bg-secondary me-1">MongoDB</span>
-                  <span className="badge bg-secondary me-1">Power BI</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="timeline-item">
-              <div className="timeline-content bg-dark p-4 rounded-3 shadow-sm">
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h3 className="h4 mb-0">MajestEYE</h3>
-                  <span className="badge bg-primary">Juil 2024 - Sep 2024</span>
-                </div>
-                <h4 className="h5 text-info">Stagiaire en Développement</h4>
-                <ul className="mt-3">
-                  <li>
-                    Développement d'un système de gestion des demandes de stage
-                  </li>
-                  <li>Création d'API RESTful avec Express.js</li>
-                  <li>
-                    Conception de l'interface utilisateur avec React et
-                    Bootstrap
-                  </li>
-                  <li>
-                    Implémentation de l'authentification JWT et gestion des
-                    rôles
-                  </li>
-                </ul>
-                <div className="mt-3">
-                  <span className="badge bg-secondary me-1">Express.js</span>
-                  <span className="badge bg-secondary me-1">React</span>
-                  <span className="badge bg-secondary me-1">JWT</span>
-                  <span className="badge bg-secondary me-1">Bootstrap</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="py-5 bg-gradient-dark">
-        <div className="container py-4">
-          <h2 className="h2 text-center text-primary mb-5">
-            🚀 Projets Réalisés
-          </h2>
-
-          <div className="row">
-            <div className="col-md-4 mb-4">
-              <div className="card h-100 bg-dark border-secondary">
-                <div className="card-body">
-                  <div className="d-flex justify-content-between align-items-center mb-3">
-                    <h3 className="h5 card-title text-light">
-                      Plateforme de Gestion des Stages
-                    </h3>
-                    <span className="badge bg-info">Full Stack</span>
-                  </div>
-                  <p className="card-text text-light">
-                    Application complète pour la gestion des stages avec système
-                    d'authentification, tableau de bord administrateur et
-                    génération de rapports.
-                  </p>
-                  <div className="mt-3">
-                    <span className="badge bg-secondary me-1">React</span>
-                    <span className="badge bg-secondary me-1">Node.js</span>
-                    <span className="badge bg-secondary me-1">MongoDB</span>
-                  </div>
-                </div>
-                <div className="card-footer bg-darker border-0">
-                  <a href="#" className="btn btn-sm btn-outline-info">
-                    Voir Détails
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-md-4 mb-4">
-              <div className="card h-100 bg-dark border-secondary">
-                <div className="card-body">
-                  <div className="d-flex justify-content-between align-items-center mb-3">
-                    <h3 className="h5 card-title text-light">
-                      Système d'Analyse BI
-                    </h3>
-                    <span className="badge bg-success">Data</span>
-                  </div>
-                  <p className="card-text text-light">
-                    Intégration Power BI avec application web pour visualisation
-                    de données en temps réel avec filtres interactifs et export
-                    PDF.
-                  </p>
-                  <div className="mt-3">
-                    <span className="badge bg-secondary me-1">Power BI</span>
-                    <span className="badge bg-secondary me-1">Express.js</span>
-                    <span className="badge bg-secondary me-1">SQL</span>
-                  </div>
-                </div>
-                <div className="card-footer bg-darker border-0">
-                  <a href="#" className="btn btn-sm btn-outline-info">
-                    Voir Détails
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="col-md-4 mb-4">
-              <div className="card h-100 bg-dark border-secondary">
-                <div className="card-body">
-                  <div className="d-flex justify-content-between align-items-center mb-3">
-                    <h3 className="h5 card-title text-light">
-                      API Microservices
-                    </h3>
-                    <span className="badge bg-warning text-dark">
-                      Architecture
-                    </span>
-                  </div>
-                  <p className="card-text text-light">
-                    Architecture microservices avec Docker, Kubernetes et
-                    communication entre services via RabbitMQ pour une
-                    application e-commerce.
-                  </p>
-                  <div className="mt-3">
-                    <span className="badge bg-secondary me-1">Docker</span>
-                    <span className="badge bg-secondary me-1">Node.js</span>
-                    <span className="badge bg-secondary me-1">RabbitMQ</span>
-                  </div>
-                </div>
-                <div className="card-footer bg-darker border-0">
-                  <a href="#" className="btn btn-sm btn-outline-info">
-                    Voir Détails
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-5 bg-darker">
-        <div className="container py-4">
-          <div className="row">
-            <div className="col-lg-6 mx-auto">
-              <h2 className="h2 text-center text-primary mb-5">
-                📞 Contactez-moi
-              </h2>
-
-              <div className="card bg-dark border-secondary">
-                <div className="card-body">
-                  <div className="mb-4">
-                    <h3 className="h5 text-light">Informations de Contact</h3>
-                    <ul className="list-unstyled mt-3">
-                      <li className="mb-2">
-                        <i className="fas fa-envelope me-2 text-primary"></i>
-                        <a
-                          href="mailto:maaroufiamel7@gmail.com"
-                          className="text-light"
-                        >
-                          maaroufiamel7@gmail.com
-                        </a>
-                      </li>
-                      <li className="mb-2">
-                        <i className="fas fa-phone me-2 text-primary"></i>
-                        <a href="tel:+21652525884" className="text-light">
-                          +216 52 525 884
-                        </a>
-                      </li>
-                      <li className="mb-2">
-                        <i className="fas fa-birthday-cake me-2 text-primary"></i>
-                        <span className="text-light">01/01/2003</span>
-                      </li>
-                      <li className="mt-4">
-                        <div className="d-flex">
-                          <a
-                            href="www.linkedin.com/in/maaroufi-amel-03b923257"
-                            className="me-3 text-decoration-none"
-                          >
-                            <i className="fab fa-linkedin fa-2x text-info"></i>
-                          </a>
-                          <a
-                            href="https://github.com/Maaroufiamel07/"
-                            className="text-decoration-none"
-                          >
-                            <i className="fab fa-github fa-2x text-light"></i>
-                          </a>
-                        </div>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-4 bg-black text-center">
+      <footer className="footer">
         <div className="container">
-          <p className="mb-0 text-light">
-            © {new Date().getFullYear()} Amel Maaroufi — Tous droits réservés.
-          </p>
+          <p>© {new Date().getFullYear()} Amel Maaroufi. Tous droits réservés.</p>
+          <a href="#home">Retour en haut ↑</a>
         </div>
       </footer>
-
-      {/* Font Awesome Icons */}
-      <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      />
-
-      <style jsx>{`
-        .bg-gradient-dark {
-          background: linear-gradient(to right, #1a1a2e, #16213e);
-        }
-        .bg-darker {
-          background-color: #0f0f1b;
-        }
-        .tech-icon {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          width: 100px;
-        }
-        .tech-icon span {
-          margin-top: 10px;
-          font-size: 0.9rem;
-        }
-        .timeline {
-          position: relative;
-          max-width: 800px;
-          margin: 0 auto;
-        }
-        .timeline::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          bottom: 0;
-          width: 2px;
-          background: #0d6efd;
-          left: 50%;
-          margin-left: -1px;
-        }
-        .timeline-item {
-          position: relative;
-          margin-bottom: 50px;
-        }
-        .timeline-item:nth-child(even) {
-          padding-left: calc(50% + 30px);
-        }
-        .timeline-item:nth-child(odd) {
-          padding-right: calc(50% + 30px);
-          text-align: right;
-        }
-        .timeline-content {
-          position: relative;
-        }
-        .timeline-item::before {
-          content: "";
-          position: absolute;
-          width: 16px;
-          height: 16px;
-          border-radius: 50%;
-          background: #0d6efd;
-          top: 20px;
-        }
-        .timeline-item:nth-child(odd)::before {
-          right: calc(50% - 8px);
-        }
-        .timeline-item:nth-child(even)::before {
-          left: calc(50% - 8px);
-        }
-        @media (max-width: 767px) {
-          .timeline::before {
-            left: 30px;
-          }
-          .timeline-item:nth-child(odd),
-          .timeline-item:nth-child(even) {
-            padding-left: 70px;
-            padding-right: 0;
-            text-align: left;
-          }
-          .timeline-item::before {
-            left: 22px;
-          }
-        }
-      `}</style>
     </div>
   );
 }
